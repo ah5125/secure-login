@@ -105,8 +105,16 @@ function getLockedCount (){
     return lockedUsers.length;
 }
 
-const text = JSON.stringify(users);
-const data = JSON.parse(text);
-console.log(data);
-console.log(typeof data);
+function safeParse(text) {
+    try {
+      return JSON.parse(text);  
+    } catch (error) {
+        console.log("Invalid Json:", error.message);
+        return "Invalid request";
+    }
+}
+
+console.log(safeParse('{"name":"Ali"}'));
+console.log(safeParse('hello'));
+console.log("البرنامج كمّل");
 
