@@ -20,7 +20,7 @@ const users = [
     }
 ];
 
-const usersUndefind = {};
+const unknownAttempts = {};
 
 function login(username, password) {
     const user = users.find(u => u.username === username);
@@ -28,12 +28,12 @@ function login(username, password) {
     if (user === undefined) {
 
         
-        if (usersUndefind[username] === undefined) {
-            usersUndefind[username] = 0;
+        if (unknownAttempts[username] === undefined) {
+            unknownAttempts[username] = 0;
             
         }
-        usersUndefind[username]++;
-        if (usersUndefind[username] >= MAX_ATTEMPTS) {
+        unknownAttempts[username]++;
+        if (unknownAttempts[username] >= MAX_ATTEMPTS) {
             return "account is locked";
         } 
        
@@ -106,7 +106,7 @@ function getLockedCount (){
 }
 
 const text = JSON.stringify(users);
-const data = JSON.parse("hello");
+const data = JSON.parse(text);
 console.log(data);
 console.log(typeof data);
 
