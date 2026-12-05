@@ -107,14 +107,17 @@ function getLockedCount (){
 
 function safeParse(text) {
     try {
-      return JSON.parse(text);  
+      return {
+          ok: true, data: JSON.parse(text)
+      }  
     } catch (error) {
         console.log("Invalid Json:", error.message);
-        return "Invalid request";
+        return {ok: false}
     }
 }
 
-console.log(safeParse('{"name":"Ali"}'));
-console.log(safeParse('hello'));
-console.log("البرنامج كمّل");
+const result = safeParse('hello');
 
+if (!result.ok) {
+    console.log("Invalid request");
+}
